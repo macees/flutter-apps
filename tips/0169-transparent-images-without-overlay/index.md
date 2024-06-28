@@ -1,6 +1,6 @@
-# Transparent Images Without Opacity
+# Transparent Images With Opacity
 
-If you need to show a semi-transparent image, use `colorBlendMode` rather than adding a parent `Opacity` widget.
+If you need to show a semi-transparent image, use the `opacity` argument with `AlwaysStoppedAnimation` rather than adding a parent `Opacity` widget.
 
 According to the docs, `Opacity` could apply the opacity to a group of widgets and therefore a costly offscreen buffer will be used.
 
@@ -17,19 +17,32 @@ Opacity(
 )
 
 // ✅ Better for performance
-// When rendering images, you can achieve the same result with color and colorBlendMode
+Image.asset(
+  'banner.png',
+  opacity: const AlwaysStoppedAnimation(0.5),
+)
+-->
+
+---
+
+Note: the `Image` class also has `color` and `colorBlendMode` arguments that can be used to apply custom color filters:
+
+```dart
+// Same result as above
 Image.asset(
   'assets/banner.png',
   color: Colors.white.withOpacity(0.5),
   colorBlendMode: BlendMode.modulate,
 )
--->
+```
 
 ---
 
 To learn more about the `Opacity` widget and its alternatives, read the official docs:
 
 - [Opacity class](https://api.flutter.dev/flutter/widgets/Opacity-class.html)
+- [Image.opacity property](https://api.flutter.dev/flutter/widgets/Image/opacity.html)
+- [AlwaysStoppedAnimation<T> class](https://api.flutter.dev/flutter/animation/AlwaysStoppedAnimation-class.html)
 
 ---
 
@@ -40,9 +53,5 @@ To learn more about the `Opacity` widget and its alternatives, read the official
 
 <!-- TWITTER|https://x.com/biz84/status/1806329277295583261 -->
 <!-- LINKEDIN|https://www.linkedin.com/posts/andreabizzotto_if-you-need-to-show-a-semi-transparent-image-activity-7212095137106006016-xdxL -->
-
-
-
-
 
 
